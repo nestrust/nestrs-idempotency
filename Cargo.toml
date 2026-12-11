@@ -1,0 +1,28 @@
+[package]
+name = "nestrs-nest-idempotency"
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/nestrust/nestrs-idempotency"
+description = "HTTP, RPC and GraphQL idempotency with fenced storage for Nest Rust"
+
+[lib]
+name = "nest_idempotency"
+path = "index.rs"
+
+[features]
+graphql = ["dep:async-graphql", "dep:nest-macros", "dep:serde"]
+
+[dependencies]
+async-graphql = { version = "7.2.1", default-features = false, optional = true }
+async-trait = "0.1"
+nest-core = { package = "nestrs-nest", path = "../nestrs-nest/packages/core", version = "0.2.0" }
+nest-common = { package = "nestrs-common", path = "../nestrs-nest/packages/common", version = "0.1.0" }
+nest-macros = { package = "nestrs-nest-macros", path = "../nestrs-nest-macros", version = "0.2.0", optional = true }
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "time"] }
+uuid = { version = "1", features = ["v4"] }

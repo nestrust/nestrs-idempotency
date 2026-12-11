@@ -1,0 +1,11 @@
+
+/target/
+**/target/
+**/target-*/
+**/node_modules/
+/.env
+/.env.*
+!/.env.example
+/credentials/
+/id_ed25519
+/credentials.toml
